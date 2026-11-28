@@ -1,0 +1,25 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+# Builds + tests the library on a main push; on a v* tag also publishes a
+# GitHub Release and a signed publish to Olla (olla.cajeta.dev). Logic lives in
+# the reusable workflow. No `pull_request:` trigger by design: changes land by
+# pushing straight to main, so a PR trigger would never fire.
+jobs:
+  release:
+    uses: jklappenbach/cajeta/.github/workflows/lib-release.yml@main
+    with:
+      cajeta-version: v0.55.0
+      # Compiles library and test sources together, fetches the pinned
+      # cajeta-unit from Olla and puts dev.cajeta.xref on the classpath.
+      test-command: ./run-tests.sh
+    secrets: inherit
