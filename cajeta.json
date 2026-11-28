@@ -4,7 +4,7 @@
 
     "details": {
         "name":               "dev.cajeta.coco",
-        "version":            "0.7.3",
+        "version":            "0.7.4",
         "description":        "cajeta-coco — coverage, dead-code and mutation analysis for Cajeta",
         "license":            "Apache-2.0",
         "authors":            ["sample"],
@@ -57,7 +57,7 @@
             // named `pred`, a symbol coco does not contain. 0.3.0 is the
             // cajeta-unit cut made by this toolchain, so it is the lowest pin
             // that compiles.
-            "dev.cajeta.unit": "0.3.6"
+            "dev.cajeta.unit": "0.3.7"
         },
 
         // First-party lint + coverage plugins. Optional — comment
